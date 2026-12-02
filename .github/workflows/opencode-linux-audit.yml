@@ -1,0 +1,30 @@
+name: OpenCode Linux Audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  opencode-linux:
+    name: OpenCode shim test on Linux
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run exact OpenCode test
+        run: |
+          python -m unittest -v tests.test_opencode.ShimMappingTests.test_payload_matrix_accepts_both_args_locations_and_session_id_casings
