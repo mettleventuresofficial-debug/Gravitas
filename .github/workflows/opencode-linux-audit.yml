@@ -2,7 +2,9 @@ name: OpenCode Linux Audit
 
 on:
   workflow_dispatch:
-
+  push:
+    branches:
+      - audit/opencode-linux-test
 permissions:
   contents: read
 
